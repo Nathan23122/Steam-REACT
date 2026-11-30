@@ -1,5 +1,12 @@
 import { Stack } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RootLayout() {
-	return <Stack />;
+	return <SafeAreaView style={{ flex: 1, backgroundColor: "#1C202C" }}>
+		<Stack>
+			<Stack.Screen name="index" options={{
+				headerShown: false
+			}} />
+		</Stack>
+	</SafeAreaView>
 }
