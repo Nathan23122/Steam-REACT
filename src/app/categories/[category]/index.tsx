@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 
 export default () => {
 	const { category } = useLocalSearchParams()
+	const [image, setImage]=useState(null);
 	const [jeux, setJeux]=useState(null);
 
 	async function charger_jeux(){
@@ -25,6 +26,7 @@ export default () => {
         return (<ActivityIndicator/>);
       }
 	
+
 	return <View style={{
 		flex: 1,
 		display: "flex",
@@ -33,9 +35,9 @@ export default () => {
 		<Text>Affiche tous les jeux de la catégory "{ category }"</Text>
 
 		<FlatList data={jeux} 
-      	keyExtractor={(item) => String(item.appid)} numColumns={2} columnWrapperStyle={{ gap: 12, justifyContent:"center", width:"100%" }}
+      	keyExtractor={(item) => String(item.appid)} numColumns={2} columnWrapperStyle={{ gap: 12, justifyContent:"center"}}
 		contentContainerStyle={{ padding: 5, gap: 5 }}
-		renderItem={({item})=><GameCard arg1={item.name}/>}/>
+		renderItem={({item})=><GameCard arg1={item}/>}/>
 		
 	</View>
 }
