@@ -7,14 +7,15 @@ export default () => {
 	const { category } = useLocalSearchParams()
 	const [image, setImage]=useState(null);
 	const [jeux, setJeux]=useState(null);
-
 	async function charger_jeux(){
+	console.log(category);
 		
-		const reponse = await fetch("https://steam-api.loshido.me/games?categories=1", {
+		const reponse = await fetch(`https://steam-api.loshido.me/games?category=${category}`, {
 		headers: { Authorization: "Bearer e1FXJPSYawpohTkJ2wWUq3iP0jk79FEEFrUvpNmYlJI=" }
 		});
         const data = await reponse.json();
         setJeux(data.games);
+		console.log(data);
     
 	}
 
