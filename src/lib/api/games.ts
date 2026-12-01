@@ -1,4 +1,4 @@
-import { ENDPOINT_API, ENDPOINT_SECRET } from "."
+import { ENDPOINT_API, ENDPOINT_SECRET } from "./env"
 // ? -> le champ est facultatif
 interface FetchGamesParams {
 	search?: string,
@@ -9,7 +9,17 @@ interface FetchGamesParams {
 	per_page?: number
 }
 
-export async function fetchGames(params?: FetchGamesParams) {
+export type GamesEntry = {
+	page: number,
+	per_page: number,
+	games: {
+		appid: number,
+		name: string,
+		image: string
+	}[]
+}
+
+export async function fetchGames(params?: FetchGamesParams): Promise<GamesEntry | null> {
 	const url = new URL('/games', ENDPOINT_API)
 	if (params) {
 		if(params.category) url.searchParams.set('category', params.category)

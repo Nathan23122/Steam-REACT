@@ -1,6 +1,6 @@
-import { ENDPOINT_API, ENDPOINT_SECRET } from "."
+import { ENDPOINT_API, ENDPOINT_SECRET } from "./env"
 
-export async function fetchCategories() {
+export async function fetchCategories(): Promise<{ id: number, name: string } | null> {
 	const url = new URL('/categories', ENDPOINT_API)
 
 	const res = await fetch(url, {
