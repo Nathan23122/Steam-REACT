@@ -19,5 +19,9 @@ export default function Index() {
 		<Text>
 			`/games/[game]` affiche un jeu particulier
 		</Text>
+
+		<Link href="/categories">
+			<Text>categories</Text>
+		</Link>
 	</View>
 }
