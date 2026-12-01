@@ -1,6 +1,10 @@
-import { ENDPOINT_API, ENDPOINT_SECRET } from "."
+import { ENDPOINT_API, ENDPOINT_SECRET } from "./env"
 
-export async function fetchCategories() {
+type Category = {
+	id: number,
+	name: string
+}
+export async function fetchCategories(): Promise<Category[] | null> {
 	const url = new URL('/categories', ENDPOINT_API)
 
 	const res = await fetch(url, {
@@ -11,8 +15,5 @@ export async function fetchCategories() {
 	// 502 -> problème côté steam
 	if ([401, 502].includes(res.status)) return null
 
-	return await res.json() satisfies {
-		id: number,
-		name: string
-	}[]
+	return await res.json() satisfies Category[]
 }

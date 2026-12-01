@@ -1,4 +1,4 @@
-import { ENDPOINT_API, ENDPOINT_SECRET } from "."
+import { ENDPOINT_API, ENDPOINT_SECRET } from "./env"
 // ? -> le champ est facultatif
 interface FetchGamesParams {
 	search?: string,
@@ -9,7 +9,19 @@ interface FetchGamesParams {
 	per_page?: number
 }
 
-export async function fetchGames(params?: FetchGamesParams) {
+type Games = {
+	page: number,
+	per_page: number,
+	games: Game[]
+}
+
+export type Game = {
+	appid: number,
+	name: string,
+	image: string
+}
+
+export async function fetchGames(params?: FetchGamesParams): Promise<Games | null> {
 	const url = new URL('/games', ENDPOINT_API)
 	if (params) {
 		if(params.category) url.searchParams.set('category', params.category)
@@ -29,13 +41,5 @@ export async function fetchGames(params?: FetchGamesParams) {
 	// 502 -> problème côté steam
 	if ([400, 401, 502].includes(res.status)) return null
 
-	return await res.json() satisfies {
-		page: number,
-		per_page: number,
-		games: {
-			appid: number,
-			name: string,
-			image: string
-		}[]
-	}
+	return await res.json() satisfies Games
 }
