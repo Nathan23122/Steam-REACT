@@ -81,7 +81,7 @@ export default () => {
 					style={StyleSheet.absoluteFill}
 					resizeMode="cover"
 				/>
-				{/* Dégradé simulé : bandes blanches de plus en plus opaques */}
+				{/* dégradé */}
 				<View style={StyleSheet.absoluteFill}>
 					{Array.from({ length: 20 }).map((_, i) => (
 						<View
@@ -90,23 +90,35 @@ export default () => {
 						/>
 					))}
 				</View>
+				{/* prix en haut à droite de l'image */}
+				<View style={styles.priceBadge}>
+					<Text style={styles.priceText}>
+						{data.is_free ? "Gratuit" : data.price?.final_formatted ?? "—"}
+					</Text>
+				</View>
 			</View>
 
 			<View style={styles.content}>
 				<Text style={styles.title}>{data.name}</Text>
 
-				<Text style={styles.meta}>
-					{data.is_free ? "Gratuit" : data.price?.final_formatted ?? ""}
-					{data.release_date ? `  •  ${data.release_date.date}` : ""}
-				</Text>
-
-				{data.genres.length > 0 && (
-					<Text style={styles.meta}>{data.genres.join(", ")}</Text>
+				{data.developers.length > 0 && (
+					<Text style={styles.developer}>{data.developers.join(", ")}</Text>
 				)}
 
-				<Text style={styles.description}>
-					{data.description ?? "Aucune description disponible."}
-				</Text>
+				{/* système de catégories (j'ai pas encore fait ça) */}
+				<View style={styles.pills} />
+
+				{data.release_date && (
+					<Text style={styles.meta}>Sortie : {data.release_date.date}</Text>
+				)}
+
+				{/* description  */}
+				<View style={styles.card}>
+					<Text style={styles.cardTitle}>Description</Text>
+					<Text style={styles.description}>
+						{data.description ?? "Aucune description disponible."}
+					</Text>
+				</View>
 			</View>
 		</ScrollView>
 	);
@@ -115,9 +127,36 @@ export default () => {
 const styles = StyleSheet.create({
 	container: { flex: 1, backgroundColor: "#fff" },
 	center: { flex: 1, justifyContent: "center", alignItems: "center" },
-	header: { height: 220, backgroundColor: "#ccc" },
-	content: { paddingHorizontal: 20, paddingBottom: 40, marginTop: -30 },
-	title: { fontSize: 32, fontWeight: "900", marginBottom: 8 },
-	meta: { fontSize: 13, color: "#666", marginBottom: 4 },
-	description: { fontSize: 14, lineHeight: 20, marginTop: 12 },
+	header: { height: 260, backgroundColor: "#ccc" },
+	priceBadge: {
+		position: "absolute",
+		top: 16,
+		right: 16,
+		backgroundColor: "#111",
+		paddingHorizontal: 12,
+		paddingVertical: 6,
+		borderRadius: 999,
+	},
+	priceText: { color: "#fff", fontWeight: "700", fontSize: 13 },
+	content: { paddingHorizontal: 20, paddingBottom: 40, marginTop: -40 },
+	title: { fontSize: 34, fontWeight: "900" },
+	developer: { fontSize: 13, color: "#666", marginTop: 4 },
+	pills: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
+	pill: {
+		backgroundColor: "#eee",
+		paddingHorizontal: 12,
+		paddingVertical: 5,
+		borderRadius: 999,
+	},
+	pillText: { fontSize: 12, color: "#333" },
+	meta: { fontSize: 13, color: "#666", marginTop: 12 },
+	card: {
+		marginTop: 20,
+		padding: 16,
+		borderRadius: 12,
+		borderWidth: 1,
+		borderColor: "#e3e3e3",
+	},
+	cardTitle: { fontSize: 15, fontWeight: "700", marginBottom: 6 },
+	description: { fontSize: 14, lineHeight: 20 },
 });
