@@ -1,4 +1,5 @@
 import { ENDPOINT_API, ENDPOINT_SECRET } from "./env"
+import { entryForGame, setEntryForGame } from "../cache"
 
 export type GameEntry = {
 	appid: number,
@@ -40,8 +41,10 @@ export type GameEntry = {
 }
 
 export async function fetchGame(id: number): Promise<GameEntry | null> {
-	const url = new URL('/games/' + id, ENDPOINT_API)
+	const cache_hit = await entryForGame(id)
+	if(cache_hit) return cache_hit
 
+	const url = new URL('/games/' + id, ENDPOINT_API)
 	const res = await fetch(url, {
 		headers: { Authorization: `Bearer ${ENDPOINT_SECRET}` }
 	});
@@ -51,5 +54,7 @@ export async function fetchGame(id: number): Promise<GameEntry | null> {
 	// 502 -> problème côté steam
 	if ([401, 404, 502].includes(res.status)) return null
 
-	return await res.json() satisfies GameEntry
+	const entry = await res.json() as GameEntry
+	setEntryForGame(id, entry)
+	return entry
 }
