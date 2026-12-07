@@ -1,0 +1,54 @@
+import Favori from "@/components/favoris/favori";
+import Prefere from "@/components/favoris/prefere";
+import { fetchGame, GameEntry } from "@/lib/api/game";
+import { FavoriStore, getFavoris } from "@/lib/favoris";
+import { useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
+
+export default () => {
+	const [favoris, setFavoris] = useState<FavoriStore | null>(null)
+	const [games, setGames] = useState<GameEntry[] | null>(null)
+
+	useEffect(() => {
+		getFavoris().then(favs => setFavoris(favs))
+	}, [])
+
+	useEffect(() => {
+		const games = (favoris?.games || [2406770, 4080220, 1172470, 1091500]).values().map(fetchGame)
+		Promise.all(games).then(games => setGames(games.filter(game => !!game)))
+	}, [favoris])
+
+	if(!games) return <ActivityIndicator/>
+
+	return <FlatList data={games}
+		style={{
+			paddingVertical: 32,
+			paddingHorizontal: 16,
+			backgroundColor: "#1C202C",
+			width: "100%",
+			height: "100%",
+
+			display: "flex",
+			flex: 1,
+			gap: 8
+		}}
+
+		ListHeaderComponent={<>
+			<Text style={{ color: "white" }}>
+				Jeu préféré
+			</Text>
+
+			<Prefere appid={730} />
+
+			<Text style={{ color: "white" }}>
+				Jeux favoris
+			</Text>
+		</>}
+
+		keyExtractor={item => item.appid.toString()}
+		renderItem={({item}) => <Favori
+			name={item.name}
+			appid={item.appid}
+			image={item.images.header} />}
+	/>
+}
