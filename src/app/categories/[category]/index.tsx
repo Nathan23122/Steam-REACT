@@ -49,9 +49,9 @@ export default () => {
 		flex: 1,
 		display: "flex",
 		justifyContent: "center", alignItems: "center"
-	}}>
+	}}><Text>{categories.find((elem)=>elem.id==String(category)).name}</Text>
 		<Pressable onPress={()=>setAfficher(!categories_afficher)}>
-			<Text>Catégories :</Text>
+			<Text>Autres catégories:</Text>
 		</Pressable>
 		<FlatList data={categories}
       	keyExtractor={(item) => String(item.id)} 

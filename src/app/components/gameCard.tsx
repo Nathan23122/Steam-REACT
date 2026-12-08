@@ -32,9 +32,9 @@ export default function GameCard({arg1}: any) {
 		display: "flex",
 		justifyContent: "center", alignItems: "center"
 	}}>
-    <View style={{backgroundColor:"red", justifyContent:"center", alignItems:"center", width:140, height:160 }}>
+    <View style={{justifyContent:"center", alignItems:"center", width:140, height:160 }}>
 			<Image source={{ 
-					uri: `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${arg1.appid}/capsule_616x353.jpg` }}
+					uri: `https://cdn.akamai.steamstatic.com/steam/apps/${arg1.appid}/header.jpg` }}
 					style={{position:"absolute", width: "100%", height: "100%", backgroundColor:"light grey" }}
 				/>
 			<Text style={{color:"white"}}>{arg1.name}</Text>
