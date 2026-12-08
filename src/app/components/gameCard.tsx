@@ -6,15 +6,15 @@ import { useState, useEffect } from "react";
 export default function GameCard({arg1}: any) {
 	//console.log(arg1.image);
 	const [image, setImage]=useState(null);
-	console.log(arg1.category+ arg1.name);
+	//console.log(arg1.category+ arg1.name);
 
-	/*async function charger_image(){
-		
+	async function charger_image(){
 		const reponse = await fetch(`https://steam-api.loshido.me/games/${arg1.appid}`, {
 		headers: { Authorization: "Bearer e1FXJPSYawpohTkJ2wWUq3iP0jk79FEEFrUvpNmYlJI=" }
 		});
-        const data = await reponse.json();
-        setImage(data);
+		const data = await reponse.json();
+        setImage(data.images.header);
+		console.log("image "+data.images.header);
     
 	}
 
@@ -24,7 +24,7 @@ export default function GameCard({arg1}: any) {
     
       if(!image ){
         return (<ActivityIndicator/>);
-      }*/
+      }
 	
 
 	return <View style={{
@@ -34,7 +34,7 @@ export default function GameCard({arg1}: any) {
 	}}>
     <View style={{justifyContent:"center", alignItems:"center", width:140, height:160 }}>
 			<Image source={{ 
-					uri: `https://cdn.akamai.steamstatic.com/steam/apps/${arg1.appid}/header.jpg` }}
+					uri: image }}
 					style={{position:"absolute", width: "100%", height: "100%", backgroundColor:"light grey" }}
 				/>
 			<Text style={{color:"white"}}>{arg1.name}</Text>

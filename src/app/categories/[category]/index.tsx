@@ -13,14 +13,14 @@ export default () => {
 	const [categories_afficher, setAfficher]=useState(false);
 	const [page, setPage]=useState(1);
 	async function charger_jeux(){
-	console.log(category);
+	//console.log(category);
 		
 		const reponse = await fetch(`https://steam-api.loshido.me/games?category=${category}&page=${page}`, {
 		headers: { Authorization: "Bearer e1FXJPSYawpohTkJ2wWUq3iP0jk79FEEFrUvpNmYlJI=" }
 		});
         const data = await reponse.json();
         setJeux(data.games);
-		console.log(data);
+		//console.log(data);
     
 	}
 
@@ -30,7 +30,7 @@ export default () => {
 		});
         const data = await reponse.json();
         setCategories(data);
-		console.log(data);
+		//console.log(data);
     
 	}
 
