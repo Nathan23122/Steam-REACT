@@ -2,7 +2,8 @@ import Favori from "@/components/favoris/favori";
 import Prefere from "@/components/favoris/prefere";
 import { fetchGame, GameEntry } from "@/lib/api/game";
 import { FavoriStore, getFavoris } from "@/lib/favoris";
-import { useEffect, useMemo, useState } from "react";
+import { Link } from "expo-router";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default () => {
@@ -38,7 +39,9 @@ export default () => {
 				Jeu préféré
 			</Text>
 
-			<Prefere appid={730} />
+			<Link href={`/games/${ 730 }`}>
+				<Prefere appid={730} />
+			</Link>
 
 			<Text style={{ color: "white" }}>
 				Jeux favoris
@@ -46,9 +49,11 @@ export default () => {
 		</>}
 
 		keyExtractor={item => item.appid.toString()}
-		renderItem={({item}) => <Favori
-			name={item.name}
-			appid={item.appid}
-			image={item.images.header} />}
+		renderItem={({ item }) => <Link href={`/games/${ item.appid }`}>
+			<Favori
+				name={item.name}
+				appid={item.appid}
+				image={item.images.header} />
+		</Link> }
 	/>
 }

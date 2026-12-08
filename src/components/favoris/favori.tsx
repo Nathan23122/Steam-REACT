@@ -1,7 +1,4 @@
-import { fetchGame } from "@/lib/api"
-import { GameEntry } from "@/lib/api/game"
-import { useEffect, useMemo, useState } from "react"
-import { ActivityIndicator, Image, Text, View } from "react-native"
+import { Image, Text, View } from "react-native"
 
 interface Props {
 	appid: number,
