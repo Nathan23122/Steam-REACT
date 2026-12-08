@@ -1,5 +1,5 @@
-import { Link } from "expo-router";
-import { Text, View, StyleSheet, Image } from "react-native";
+import { Link, router } from "expo-router";
+import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 
 export default function Index() {
 	return <View style={{
@@ -19,5 +19,9 @@ export default function Index() {
 		<Text>
 			`/games/[game]` affiche un jeu particulier
 		</Text>
+
+		<Pressable onPress={()=>router.push('categories/6214')}>
+			<Text>oiseaux</Text>
+		</Pressable>
 	</View>
 }
