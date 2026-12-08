@@ -1,13 +1,12 @@
-import { NativeTabs } from "expo-router/build/native-tabs/NativeTabs.js";
+import { Stack } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RootLayout() {
-	return <NativeTabs>
-		<NativeTabs.Trigger name="index">
-			<NativeTabs.Trigger.Label>Accueil</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="categories/index">
-        <NativeTabs.Trigger.Label>Catégories</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
-	// return <Stack />;
+	return <SafeAreaView style={{ flex: 1, backgroundColor: "#1C202C" }}>
+		<Stack>
+			<Stack.Screen name="index" options={{
+				headerShown: false
+			}} />
+		</Stack>
+	</SafeAreaView>
 }
