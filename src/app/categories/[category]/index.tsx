@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { Text, View, ActivityIndicator , FlatList, Pressable, StyleSheet} from "react-native";
 import GameCard  from "../../components/gameCard";
 import { useRouter } from 'expo-router';
@@ -50,6 +50,7 @@ export default () => {
 		justifyContent: "center", alignItems: "center",
 		backgroundColor: "#1C202C",
 	}}>
+		<Stack.Screen options={{ title: categories.find((elem)=>elem.id==String(category)).name }} />
 		<Pressable onPress={()=>setAfficher(!categories_afficher)}>
 			<Text style={[{fontWeight:"bold", fontSize:25 }, styles.texte]}>{categories.find((elem)=>elem.id==String(category)).name} v </Text>
 		</Pressable>
