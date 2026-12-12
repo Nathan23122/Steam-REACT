@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import { Text, View, StyleSheet, Image } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { ActivityIndicator , FlatList} from "react-native";
+import { ActivityIndicator , FlatList, Pressable} from "react-native";
 import { useState, useEffect } from "react";
 export default function GameCard({arg1}: any) {
 	//console.log(arg1.image);
@@ -14,7 +14,6 @@ export default function GameCard({arg1}: any) {
 		});
 		const data = await reponse.json();
         setImage(data.images.header);
-		console.log("image "+data.images.header);
     
 	}
 
@@ -32,12 +31,16 @@ export default function GameCard({arg1}: any) {
 		display: "flex",
 		justifyContent: "center", alignItems: "center"
 	}}>
-    <View style={{justifyContent:"center", alignItems:"center", width:140, height:160 }}>
+	
+    <View style={{justifyContent:"center", alignItems:"center", width:"99%", height:160 }}>
+					
+		<Pressable onPress={()=>console.log("bonjour")} style={{ width: "100%", height: "100%" }}>
 			<Image source={{ 
 					uri: image }}
-					style={{position:"absolute", width: "100%", height: "100%", backgroundColor:"light grey" }}
+					style={{ width: "100%", height: "100%", backgroundColor:"light grey" }}
 				/>
-			<Text style={{color:"white"}}>{arg1.name}</Text>
+			{/*<Text style={{color:"white"}}>{arg1.name}</Text>*/}
+		</Pressable>
 
 		</View>
 	</View>
