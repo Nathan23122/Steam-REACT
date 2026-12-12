@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
 	alignItems:"center", 
 	width:"99%", 
 	height:160,
-	backgroundColor:"", 
+	backgroundColor:"#343b51", 
 	borderRadius:20,
   },
 });
