@@ -15,7 +15,7 @@ export default () => {
 	async function charger_jeux(){
 	//console.log(category);
 		
-		const reponse = await fetch(`https://steam-api.loshido.me/games?category=${category}&page=${page}`, {
+		const reponse = await fetch(`https://steam-api.loshido.me/games?category=${category}&page=${page}&per_page=50`, {
 		headers: { Authorization: "Bearer e1FXJPSYawpohTkJ2wWUq3iP0jk79FEEFrUvpNmYlJI=" }
 		});
         const data = await reponse.json();
