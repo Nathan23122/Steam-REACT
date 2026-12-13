@@ -1,10 +1,29 @@
+import Item from "@/components/categories/item";
 import Search from "@/components/categories/search";
 import Sort from "@/components/categories/sort";
 import { fetchCategories } from "@/lib/api";
 import { hashFromString } from "@/lib/couleurs";
-import { Link } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { FlatList, Text, View } from "react-native";
+
+const ListeVide = <View style={{
+	width: "100%",
+	height: "100%",
+	display: "flex",
+	alignItems: "center",
+	justifyContent: "center"
+}}>
+	<Text style={{
+		fontSize: 24,
+		color: "#FFF",
+		fontWeight: 600,
+		maxWidth: "90%",
+		textAlign: "center"
+	}}>
+		Aucune catégorie ne corresponds à cette recherche
+	</Text>
+</View>
+
 
 export default () => {
 	const [categories, setCategories] = useState<{ id: number, name: string, hue: number }[]>([])
@@ -79,46 +98,7 @@ export default () => {
 			gap: 8,
 			flexWrap: "wrap"
 		}}
-		renderItem={({ item: category }) => <Link
-			href={`/categories/${ category.id }`}
-			style={{
-				paddingVertical: 48,
-				padding: 24, flex: 1,
-				gap: 16,
-				backgroundColor: `hsl(${category.hue}, 50%, 15%)`,
-				borderRadius: 4,
-				backgroundImage: [{
-					type: "linear-gradient",
-					direction: `${ Math.floor(category.hue / 25) }deg`,
-					colorStops: [
-						{ color: `hsl(${category.hue}, 50%, 5%)` },
-						{ color: `hsl(${category.hue}, 50%, 20%)` }
-					]
-				}]
-			}}>
-			<Text numberOfLines={1} ellipsizeMode="head" style={{
-				fontSize: 20, fontWeight: 900, color: `hsl(${ category.hue }, 50%, 60%)`,
-				textAlign: "center", textOverflow: "ellipsis",
-			}}>
-				{category.name}
-			</Text>
-		</Link>}
-		ListEmptyComponent={<View style={{
-			width: "100%",
-			height: "100%",
-			display: "flex",
-			alignItems: "center",
-			justifyContent: "center"
-		}}>
-			<Text style={{
-				fontSize: 24,
-				color: "#FFF",
-				fontWeight: 600,
-				maxWidth: "90%",
-				textAlign: "center"
-			}}>
-				Aucune catégorie ne corresponds à cette recherche
-			</Text>
-		</View>}>
+		renderItem={({ item: category }) => <Item {...category} />}
+		ListEmptyComponent={ListeVide}>
 	</FlatList>
 }
