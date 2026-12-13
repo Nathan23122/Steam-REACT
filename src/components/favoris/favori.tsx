@@ -1,3 +1,4 @@
+import { Link } from "expo-router"
 import { Image, Text, View } from "react-native"
 
 interface Props {
@@ -7,21 +8,23 @@ interface Props {
 }
 
 export default ({ appid, name, image }: Props) => {
-	return <View id={appid.toString()} style={{
-		padding: 24,
-		margin: 4,
-		position: "relative",
+	return <Link id={appid.toString()}
+		href={`/games/${ appid }`}
+		style={{
+			padding: 24,
+			margin: 4,
+			position: "relative",
 
-		borderColor: "#FFF1",
-		borderWidth: 1,
-		borderRadius: 8,
-		overflow: "hidden",
+			borderColor: "#FFF1",
+			borderWidth: 1,
+			borderRadius: 8,
+			overflow: "hidden",
 
-		display: "flex",
-		flexDirection: "row",
-		alignContent: "center",
-		alignItems: "center"
-	}}>
+			display: "flex",
+			flexDirection: "row",
+			alignContent: "center",
+			alignItems: "center"
+		}}>
 		<Text style={{
 			textTransform: "uppercase",
 			fontSize: 18, fontWeight: 700, color: "#FFF"
@@ -45,5 +48,5 @@ export default ({ appid, name, image }: Props) => {
 				objectFit: "contain",
 				zIndex: -30
 			}} />
-	</View>
+	</Link>
 }

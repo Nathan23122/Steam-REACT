@@ -15,11 +15,21 @@ export default () => {
 	}, [])
 
 	useEffect(() => {
-		const games = (favoris?.games || [2406770, 4080220, 1172470, 1091500]).values().map(fetchGame)
-		Promise.all(games).then(games => setGames(games.filter(game => !!game)))
+		let games = favoris?.games || new Set()
+
+		// dev
+		if(games.size === 0) games = games.union(new Set([2406770, 4080220, 1172470, 1091500]))
+
+		Promise.all(games.values().map(fetchGame))
+			.then(games => setGames(games.filter(game => !!game)))
 	}, [favoris])
 
-	if(!games) return <ActivityIndicator/>
+	if (!games) return <ActivityIndicator
+		color="#FFF"
+		style={{
+			height: "100%",
+			backgroundColor: "#1C202C",
+		}} />
 
 	return <FlatList data={games}
 		style={{
@@ -39,8 +49,9 @@ export default () => {
 				Jeu préféré
 			</Text>
 
-			<Link href={`/games/${ 730 }`}>
-				<Prefere appid={730} />
+
+			<Link href={`/games/${ favoris?.prefere || 730 }`}>
+				<Prefere appid={favoris?.prefere || 730} />
 			</Link>
 
 			<Text style={{ color: "white" }}>
@@ -49,11 +60,9 @@ export default () => {
 		</>}
 
 		keyExtractor={item => item.appid.toString()}
-		renderItem={({ item }) => <Link href={`/games/${ item.appid }`}>
-			<Favori
-				name={item.name}
-				appid={item.appid}
-				image={item.images.header} />
-		</Link> }
+		renderItem={({ item: { name, appid, images } }) => <Favori
+			name={name}
+			appid={appid}
+			image={images.header} />}
 	/>
 }

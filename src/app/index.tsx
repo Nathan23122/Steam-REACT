@@ -11,6 +11,7 @@ export default function Index() {
 		paddingVertical: 32,
 		paddingHorizontal: 16,
 		backgroundColor: "#1C202C",
+		backgroundImage: "linear-gradient(24deg, #1C202C60 33%, #3333FF20)"
 	}}>
 		<Text style={{ fontSize: 64, fontWeight: 700, color: "white" }}>
 			Vapeur
