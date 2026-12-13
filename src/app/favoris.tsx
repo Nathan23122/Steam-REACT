@@ -49,6 +49,7 @@ export default () => {
 				Jeu préféré
 			</Text>
 
+
 			<Link href={`/games/${ favoris?.prefere || 730 }`}>
 				<Prefere appid={favoris?.prefere || 730} />
 			</Link>
