@@ -5,7 +5,7 @@ import { Tabs } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RootLayout() {
-	return <SafeAreaView style={{ backgroundColor: "#1C202C", height: "100%" }}>
+	return <SafeAreaView style={{ backgroundColor: "#1C202C", minHeight: "100%" }}>
 		<Tabs screenOptions={{
 			tabBarActiveTintColor: "#FFF",
 			tabBarInactiveTintColor: "#888",
