@@ -2,7 +2,7 @@ import Favori from "@/components/favoris/favori";
 import Prefere from "@/components/favoris/prefere";
 import { fetchGame, GameEntry } from "@/lib/api/game";
 import { FavoriStore, getFavoris } from "@/lib/favoris";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default () => {
