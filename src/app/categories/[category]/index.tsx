@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Text, View, ActivityIndicator , FlatList, Pressable, StyleSheet} from "react-native";
-import GameCard  from "../../components/gameCard";
+import GameCard  from "@/components/category/gameCard";
 import { useRouter } from 'expo-router';
 import { useState, useEffect } from "react";
 
@@ -14,14 +14,14 @@ export default () => {
 	const [page, setPage]=useState(1);
 	async function charger_jeux(){
 	//console.log(category);
-		
+
 		const reponse = await fetch(`https://steam-api.loshido.me/games?category=${category}&page=${page}&per_page=50`, {
 		headers: { Authorization: "Bearer e1FXJPSYawpohTkJ2wWUq3iP0jk79FEEFrUvpNmYlJI=" }
 		});
         const data = await reponse.json();
         setJeux(data.games);
 		//console.log(data);
-    
+
 	}
 
 	async function charger_categories(){
@@ -30,7 +30,7 @@ export default () => {
 		});
         const data = await reponse.json();
         setCategories(data);
-    
+
 	}
 	  console.log("Page demandée :", page);
 
@@ -38,11 +38,11 @@ export default () => {
         charger_jeux();
 		charger_categories();
       }, [page]);
-    
+
       if(!jeux || !categories){
         return (<ActivityIndicator/>);
       }
-	
+
 
 	return <View style={{
 		flex: 1,
@@ -55,7 +55,7 @@ export default () => {
 			<Text style={[{fontWeight:"bold", fontSize:25 }, styles.texte]}>{categories.find((elem)=>elem.id==String(category)).name} v </Text>
 		</Pressable>
 		<FlatList data={categories}
-      	keyExtractor={(item) => String(item.id)} 
+      	keyExtractor={(item) => String(item.id)}
 		renderItem={({item})=>
 			<Pressable onPress={()=>router.replace(`/categories/${item.id}`)}>
 				<Text style={[{margin:"2%"}, styles.texte]}>{item.name}</Text>
@@ -64,7 +64,7 @@ export default () => {
 		/>
 
 
-		<FlatList data={jeux} 
+		<FlatList data={jeux}
       	keyExtractor={(item) => String(item.appid)} numColumns={2} columnWrapperStyle={{ gap: 12, justifyContent:"center"}}
 		contentContainerStyle={{ padding: 5, gap: 5 }}
 		renderItem={({item})=><GameCard arg1={item}/>}
@@ -97,16 +97,16 @@ export const styles = StyleSheet.create({
 		color:"white"
 	},
 	boite_groupe:{
-		backgroundColor:"#343b51", 
+		backgroundColor:"#343b51",
 		borderRadius:10,
 		padding:5,
 		margin:2
 	},
 	bouton:{
-		backgroundColor:"#2b3555", 
-		width: 35, 
-		height:35, 
-		justifyContent:"center", 
+		backgroundColor:"#2b3555",
+		width: 35,
+		height:35,
+		justifyContent:"center",
 		alignItems:"center",
 		margin:3,
 		borderRadius:10,
