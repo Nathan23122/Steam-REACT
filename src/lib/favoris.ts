@@ -10,6 +10,14 @@ export interface FavoriStore {
 	prefere?: number
 }
 
+type FavoriListener = (favoris: FavoriStore) => void
+const listeners = new Set<FavoriListener>()
+
+export const subscribeFavoris = (listener: FavoriListener) => {
+	listeners.add(listener)
+	return () => listeners.delete(listener)
+}
+
 export const getFavoris = async (): Promise<FavoriStore> => {
 	const data = await storage.getItem(FAVORI_STORAGE_KEY)
 	if (!data) return {
@@ -25,6 +33,7 @@ export const updateFavoris = async (callback: (favoris: FavoriStore) => FavoriSt
 	const updated = await callback(favoris)
 
 	await storage.setItem(FAVORI_STORAGE_KEY, JSON.stringify(updated))
+	listeners.forEach(listener => listener(updated))
 
 	return updated
 }

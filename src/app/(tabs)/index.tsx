@@ -12,7 +12,7 @@ import {
 import ActivityIndicator from "@/components/ActivityIndicator";
 
 export default function Index() {
-	const [latestGame, setLatestGame] = useState<GameEntry | null>(null);
+	const [latestGame, setLatestGame] = useState<GameEntry | undefined | null>(undefined);
 
 	const getLatestGame = async () => {
 		const result = await fetchGames({ sort: "released", per_page: 25 });
@@ -26,7 +26,7 @@ export default function Index() {
 		getLatestGame();
 	}, []);
 
-	if (!latestGame) return <ActivityIndicator />;
+	if (latestGame === undefined) return <ActivityIndicator />;
 
 	return <ScrollView style={{ flex: 1, backgroundColor: "#1C202C" }}
 			contentContainerStyle={{ padding: 20, paddingTop: 40 }}>
@@ -48,10 +48,10 @@ export default function Index() {
 			fontWeight: "600",
 			marginBottom: 12,
 		}}>
-			Dernier jeu sorti
+			Dernier jeu sorti { latestGame && `(${ latestGame.release_date?.date })` }
 		</Text>
 		{
-			latestGame
+			latestGame !== undefined && latestGame !== null
 				? <Link href={`/games/${latestGame.appid}`} asChild>
 					<Pressable style={{
 						overflow: "hidden",

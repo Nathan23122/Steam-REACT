@@ -1,7 +1,7 @@
 import Favori from "@/components/favoris/favori";
 import Prefere from "@/components/favoris/prefere";
 import { fetchGame, GameEntry } from "@/lib/api/game";
-import { deleteFavoris, FavoriStore, getFavoris } from "@/lib/favoris";
+import { deleteFavoris, FavoriStore, getFavoris, subscribeFavoris } from "@/lib/favoris";
 import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, Text } from "react-native";
@@ -12,22 +12,40 @@ export default () => {
 	const [games, setGames] = useState<GameEntry[] | null>(null)
 
 	useEffect(() => {
-		getFavoris().then(favs => setFavoris(favs))
+		let active = true
+		let receivedUpdate = false
+		const unsubscribe = subscribeFavoris(favs => {
+			receivedUpdate = true
+			setFavoris(favs)
+		})
+
+		getFavoris().then(favs => {
+			if (active && !receivedUpdate) setFavoris(favs)
+		})
+
+		return () => {
+			active = false
+			unsubscribe()
+		}
 	}, [])
 
 	const supprimerFavori = async (appid: number) => {
-		const favorisMisAJour = await deleteFavoris(appid)
-		setFavoris(favorisMisAJour)
+		await deleteFavoris(appid)
 	}
 
 	useEffect(() => {
 		const games = favoris?.games !== undefined && favoris?.games.length !== 0
 			? favoris.games
 			: []
-			// : [2406770, 4080220, 1172470, 1091500]
 
-		Promise.all(games.map(fetchGame))
-			.then(games => setGames(games.filter(game => !!game)))
+		let active = true
+		Promise.all(games.map(fetchGame)).then(games => {
+				if (active) setGames(games.filter(game => !!game))
+			})
+
+		return () => {
+			active = false
+		}
 	}, [favoris])
 
 	if (!games) return <ActivityIndicator/>
