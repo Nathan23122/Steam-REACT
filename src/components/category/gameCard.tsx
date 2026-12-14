@@ -1,4 +1,4 @@
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { Text, View, StyleSheet, Image } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { ActivityIndicator , FlatList, Pressable} from "react-native";
@@ -44,7 +44,7 @@ export default function GameCard({arg1}: any) {
 	
     <View style={styles.carte_jeu}>
 					
-		<Pressable onPress={()=>console.log("bonjour")} style={{ width: "100%", height: "100%" }}>
+		<Pressable onPress={()=>router.push(`/games/${arg1.appid}`)} style={{ width: "100%", height: "100%" }}>
 			<Image source={{ 
 					uri: image }}
 					style={[{position:"absolute"}, styles.carte_jeu]}
