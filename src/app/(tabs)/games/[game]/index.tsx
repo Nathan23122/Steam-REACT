@@ -1,8 +1,10 @@
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { addFavoris, setPrefere } from "@/lib/favoris";
 import { useEffect, useState } from "react";
 import {
 	ActivityIndicator,
 	Image,
+	Pressable,
 	ScrollView,
 	StyleSheet,
 	Text,
@@ -41,6 +43,7 @@ type Game = {
 
 export default () => {
 	const { game } = useLocalSearchParams<{ game: string }>();
+	const router = useRouter();
 	const [data, setData] = useState<Game | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
@@ -113,6 +116,29 @@ export default () => {
 			<View style={styles.content}>
 				<Text style={styles.title}>{data.name}</Text>
 
+				<View style={styles.actions}>
+					<Pressable
+						accessibilityRole="button"
+						onPress={async () => {
+							await addFavoris(data.appid);
+							router.push("/favoris");
+						}}
+						style={styles.actionButton}
+					>
+						<Text style={styles.actionText}>Ajouter aux favoris</Text>
+					</Pressable>
+					<Pressable
+						accessibilityRole="button"
+						onPress={async () => {
+							await setPrefere(data.appid);
+							router.push("/favoris");
+						}}
+						style={styles.actionButton}
+					>
+						<Text style={styles.actionText}>Mettre en préféré</Text>
+					</Pressable>
+				</View>
+
 				{data.developers.length > 0 && (
 					<Text style={styles.developer}>{data.developers.join(", ")}</Text>
 				)}
@@ -152,6 +178,14 @@ const styles = StyleSheet.create({
 	priceText: { color: "#fff", fontWeight: "700", fontSize: 13 },
 	content: { paddingHorizontal: 20, paddingBottom: 40, marginTop: -40 },
 	title: { fontSize: 34, fontWeight: "900", color: "#ffffff" },
+	actions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 16 },
+	actionButton: {
+		paddingHorizontal: 14,
+		paddingVertical: 10,
+		borderRadius: 999,
+		backgroundColor: "#34415B",
+	},
+	actionText: { color: "#ffffff", fontWeight: "700", fontSize: 13 },
 	developer: { fontSize: 13, color: "#ffffff", marginTop: 4 },
 	pills: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
 	pill: {
