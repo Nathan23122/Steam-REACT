@@ -1,25 +1,29 @@
 import { Link } from "expo-router"
-import { Image, Text, View } from "react-native"
+import { Image, Pressable, Text, View } from "react-native"
+import Cross from "../icons/cross"
 
 interface Props {
 	appid: number,
 	name: string,
-	image: string
+	image: string,
+	onDelete: (appid: number) => void
 }
 
-export default ({ appid, name, image }: Props) => {
-	return <Link id={appid.toString()}
+export default ({ appid, name, image, onDelete }: Props) => <View style={{
+		margin: 4,
+		position: "relative",
+		borderColor: "#FFF1",
+		borderWidth: 1,
+		borderRadius: 8,
+		overflow: "hidden"
+	}}>
+	<Link id={appid.toString()}
 		href={`/games/${ appid }`}
 		style={{
 			padding: 24,
-			margin: 4,
+			paddingRight: 56,
 			position: "relative",
-
-			borderColor: "#FFF1",
-			borderWidth: 1,
-			borderRadius: 8,
-			overflow: "hidden",
-
+			minHeight: 88,
 			display: "flex",
 			flexDirection: "row",
 			alignContent: "center",
@@ -49,4 +53,20 @@ export default ({ appid, name, image }: Props) => {
 				zIndex: -30
 			}} />
 	</Link>
-}
+	<Pressable
+		onPress={() => onDelete(appid)}
+		style={{
+			position: "absolute",
+			top: 12,
+			right: 12,
+			width: 36,
+			height: 36,
+			borderRadius: 18,
+			backgroundColor: "#FFFFFF20",
+			alignItems: "center",
+			justifyContent: "center",
+			padding: 8
+		}}>
+		<Cross stroke="#FFF" strokeWidth={4} />
+	</Pressable>
+</View>
